@@ -68,7 +68,7 @@ header nav :is(a:hover,[aria-current])::after { transform: scaleX(1) }
 .intro { flex: 1; display: flex; align-items: center; padding-bottom: 2vh }
 .intro p { font-size: clamp(25px, 2.4vw, 64px); font-weight: 510; letter-spacing: -.055em; line-height: 1.06 }
 h1 { margin-inline: -.15vw }
-.base { justify-content: space-between; min-height: clamp(86px, 10.5vh, 144px) }
+.base { flex-wrap:wrap; gap:0 12px; justify-content: space-between; min-height: clamp(86px, 10.5vh, 144px) }
 .base a { gap: .8em; min-height: 44px }
 .feature span { opacity: .6 }
 .circle {
