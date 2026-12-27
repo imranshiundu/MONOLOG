@@ -7,3 +7,5 @@
   Cache-Control: public, max-age=86400, must-revalidate
 /
   Cache-Control: public, no-transform, max-age=0, must-revalidate
+/studio
+  Cache-Control: public, no-transform, max-age=0, must-revalidate

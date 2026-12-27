@@ -32,7 +32,7 @@ class Page(HTMLParser):
             if value.startswith('#'):
                 self.links.add(value)
             elif value and not value.startswith(('https://', 'mailto:')):
-                self.assets.add(value)
+                self.assets.add("studio.html" if value == "/studio" else value)
 
 html = (site / 'index.html').read_text()
 page = Page()
@@ -41,6 +41,7 @@ assert len(page.projects) == 5
 assert not (page.links - page.projects - {'#' + item for item in page.ids})
 assert base in html
 page.assets.update(re.findall(r'url\((assets/[^)]+)\)', (site / 'styles.css').read_text()))
+page.assets.update(str(path.relative_to(site)) for path in (site / "brand").glob("*") if path.is_file())
 for path in sorted(page.assets):
     assert (site / path).resolve().is_relative_to(site.resolve())
     assert (site / path).is_file(), path
@@ -50,7 +51,7 @@ if '--live' in sys.argv:
     for path in ['', 'assets/OFL-Inter.txt', *sorted(page.assets)]:
         data = check_output([
             'curl', '--ipv4', '--silent', '--show-error', '--fail', '--retry', '2',
-            '--retry-all-errors', '--max-time', '20', base + path
+            '--retry-all-errors', '--max-time', '20', base + ("studio" if path == "studio.html" else path)
         ])
         assert data == (site / (path or 'index.html')).read_bytes(), path or 'index.html'
     print(f'{base} matches the local release.')

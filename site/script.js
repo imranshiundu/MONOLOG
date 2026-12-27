@@ -13,7 +13,7 @@ function tick() {
 tick()
 setInterval(tick, 10000)
 
-const sections = [...header.querySelectorAll('nav a')].map(link => ({
+const sections = [...header.querySelectorAll('nav a[href^="#"]')].map(link => ({
   link, section: $(link.hash)
 }))
 function updateHeader() {

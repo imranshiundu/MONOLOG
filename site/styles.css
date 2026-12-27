@@ -219,3 +219,9 @@ dialog::backdrop { background: #111 }
   :root { scroll-behavior: auto }
   * { transition: none !important }
 }
+
+.kit-link { display:inline-flex; align-items:center; gap:.6em; padding-block:1rem; border-bottom:1px solid; font-size:clamp(18px,2vw,36px) }
+.kit-link svg { width:1em; height:1em }
+.kit-link:hover { color:var(--blue) }
+#navigation { overflow-y:auto }
+@media (max-height:760px){ #navigation nav { font-size:clamp(32px,6vh,52px) } }
